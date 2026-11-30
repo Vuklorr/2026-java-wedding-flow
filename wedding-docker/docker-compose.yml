@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
-      - "127.0.0.1:56000:5432"
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
     volumes:
       - wedding_data:/var/lib/postgresql/data
 
@@ -19,7 +19,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PLANNING_PASSWORD}
       POSTGRES_DB: ${POSTGRES_PLANNING_DB}
     ports:
-      - "127.0.0.1:56001:5432"
+      - "127.0.0.1:${POSTGRES_PLANNING_PORT}:5432"
     volumes:
       - planning_data:/var/lib/postgresql/data
 
@@ -31,7 +31,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_BUDGET_PASSWORD}
       POSTGRES_DB: ${POSTGRES_BUDGET_DB}
     ports:
-      - "127.0.0.1:56002:5432"
+      - "127.0.0.1:${POSTGRES_BUDGET_PORT}:5432"
     volumes:
       - budget_data:/var/lib/postgresql/data
 
@@ -43,7 +43,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_NOTIFICATION_PASSWORD}
       POSTGRES_DB: ${POSTGRES_NOTIFICATION_DB}
     ports:
-      - "127.0.0.1:56003:5432"
+      - "127.0.0.1:${POSTGRES_NOTIFICATION_PORT}:5432"
     volumes:
       - notification_data:/var/lib/postgresql/data
 

@@ -35,6 +35,7 @@ public class WeddingTaskServiceImpl implements WeddingTaskService {
     }
 
     @Override
+    @Transactional
     public WeddingTaskResponse createWeddingTask(CreateWeddingTaskRequest createWeddingTaskRequest, int idWedding) {
         weddingClient.ensureWeddingExists(idWedding);
 

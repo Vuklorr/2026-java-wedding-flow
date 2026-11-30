@@ -3,6 +3,7 @@ package io.github.vuklorr.planningservice;
 import io.github.vuklorr.planningservice.client.WeddingClient;
 import io.github.vuklorr.planningservice.dto.CreateWeddingTaskRequest;
 import io.github.vuklorr.planningservice.dto.WeddingTaskResponse;
+import io.github.vuklorr.planningservice.event.TaskCreatedEvent;
 import io.github.vuklorr.planningservice.exception.WeddingNotFoundException;
 import io.github.vuklorr.planningservice.exception.WeddingServiceUnavailableException;
 import io.github.vuklorr.planningservice.model.WeddingTask;
@@ -11,6 +12,7 @@ import io.github.vuklorr.planningservice.service.impl.WeddingTaskServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
+import org.springframework.context.ApplicationEventPublisher;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -26,13 +28,15 @@ class WeddingTaskServiceClientTest {
 
     private WeddingTaskRepository repository;
     private WeddingClient weddingClient;
+    private ApplicationEventPublisher eventPublisher;
     private WeddingTaskServiceImpl service;
 
     @BeforeEach
     void setUp() {
         repository = mock(WeddingTaskRepository.class);
         weddingClient = mock(WeddingClient.class);
-        service = new WeddingTaskServiceImpl(repository, weddingClient);
+        eventPublisher = mock(ApplicationEventPublisher.class);
+        service = new WeddingTaskServiceImpl(repository, weddingClient, eventPublisher);
     }
 
     @Test
@@ -48,9 +52,10 @@ class WeddingTaskServiceClientTest {
         assertEquals(12, response.id());
         assertEquals(5, response.weddingId());
 
-        InOrder order = inOrder(weddingClient, repository);
+        InOrder order = inOrder(weddingClient, repository, eventPublisher);
         order.verify(weddingClient).ensureWeddingExists(5);
         order.verify(repository).save(any(WeddingTask.class));
+        order.verify(eventPublisher).publishEvent(any(TaskCreatedEvent.class));
     }
 
     @Test
@@ -62,7 +67,7 @@ class WeddingTaskServiceClientTest {
                 () -> service.createWeddingTask(request(), 999));
 
         verify(weddingClient).ensureWeddingExists(999);
-        verifyNoInteractions(repository);
+        verifyNoInteractions(repository, eventPublisher);
     }
 
     @Test
@@ -74,7 +79,7 @@ class WeddingTaskServiceClientTest {
                 () -> service.createWeddingTask(request(), 5));
 
         verify(weddingClient).ensureWeddingExists(5);
-        verifyNoInteractions(repository);
+        verifyNoInteractions(repository, eventPublisher);
     }
 
     private static CreateWeddingTaskRequest request() {

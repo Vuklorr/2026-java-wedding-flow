@@ -12,6 +12,14 @@ spring:
     consumer:
       group-id: notification-service
       auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        "[spring.json.use.type.headers]": false
+        "[spring.json.value.default.type]": io.github.vuklorr.notificationservice.event.TaskCreatedEvent
+    listener:
+      ack-mode: record
 
   jpa:
     hibernate:
