@@ -6,12 +6,17 @@ import io.github.vuklorr.planningservice.dto.UpdateWeddingTaskRequest;
 import io.github.vuklorr.planningservice.dto.WeddingTaskResponse;
 import io.github.vuklorr.planningservice.entity.TaskPriority;
 import io.github.vuklorr.planningservice.entity.TaskStatus;
+import io.github.vuklorr.planningservice.event.TaskCreatedEvent;
 import io.github.vuklorr.planningservice.exception.WeddingTaskNotFoundException;
 import io.github.vuklorr.planningservice.model.WeddingTask;
 import io.github.vuklorr.planningservice.repository.WeddingTaskRepository;
 import io.github.vuklorr.planningservice.service.impl.WeddingTaskServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -27,12 +32,14 @@ class WeddingTaskServiceTest {
     private WeddingTaskRepository repository;
     private WeddingTaskServiceImpl service;
     private WeddingClient client;
+    private ApplicationEventPublisher eventPublisher;
 
     @BeforeEach
     void setUp() {
         repository = mock(WeddingTaskRepository.class);
         client = mock(WeddingClient.class);
-        service = new WeddingTaskServiceImpl(repository, client);
+        eventPublisher = mock(ApplicationEventPublisher.class);
+        service = new WeddingTaskServiceImpl(repository, client, eventPublisher);
     }
 
     @Test
@@ -75,6 +82,46 @@ class WeddingTaskServiceTest {
     }
 
     @Test
+    void createShouldPublishEventWithSavedTaskDataAfterSave() {
+        CreateWeddingTaskRequest request = new CreateWeddingTaskRequest("Book a venue", null, null, null);
+        when(repository.save(any(WeddingTask.class))).thenAnswer(invocation -> {
+            WeddingTask task = invocation.getArgument(0);
+            task.setId(42);
+            return task;
+        });
+
+        WeddingTaskResponse response = service.createWeddingTask(request, 5);
+
+        ArgumentCaptor<TaskCreatedEvent> captor = ArgumentCaptor.forClass(TaskCreatedEvent.class);
+        InOrder order = inOrder(client, repository, eventPublisher);
+        order.verify(client).ensureWeddingExists(5);
+        order.verify(repository).save(any(WeddingTask.class));
+        order.verify(eventPublisher).publishEvent(captor.capture());
+        verifyNoMoreInteractions(eventPublisher);
+
+        TaskCreatedEvent event = captor.getValue();
+        assertNotNull(event.eventId());
+        assertEquals("TASK_CREATED", event.eventType());
+        assertEquals(1, event.eventVersion());
+        assertNotNull(event.occurredAt());
+        assertEquals(5, event.weddingId());
+        assertNotNull(event.payload());
+        assertEquals(response.id(), event.payload().taskId());
+        assertEquals(response.name(), event.payload().taskName());
+    }
+
+    @Test
+    void saveFailureShouldNotPublishEvent() {
+        when(repository.save(any(WeddingTask.class)))
+                .thenThrow(new DataIntegrityViolationException("Test save failure"));
+
+        assertThrows(DataIntegrityViolationException.class, () -> service.createWeddingTask(
+                new CreateWeddingTaskRequest("Book a venue", null, null, null), 5));
+
+        verifyNoInteractions(eventPublisher);
+    }
+
+    @Test
     void listShouldContainOnlyTasksOfRequestedWedding() {
         when(repository.findByWeddingId(5)).thenReturn(List.of(
                 existingTask(10, 5, "First"), existingTask(12, 5, "Second")));
@@ -86,6 +133,7 @@ class WeddingTaskServiceTest {
         assertEquals(List.of("First", "Second"), result.stream().map(WeddingTaskResponse::name).toList());
         verify(repository).findByWeddingId(5);
         verify(repository, never()).findAll();
+        verifyNoInteractions(eventPublisher);
     }
 
     @Test
@@ -105,6 +153,7 @@ class WeddingTaskServiceTest {
         assertEquals(5, result.weddingId());
         assertEquals("Book venue", result.name());
         assertEquals(TaskStatus.NEW, result.status());
+        verifyNoInteractions(eventPublisher);
     }
 
     @Test
@@ -127,6 +176,7 @@ class WeddingTaskServiceTest {
         assertEquals(TaskPriority.HIGH, result.priority());
         assertEquals(TaskStatus.DONE, result.status());
         assertEquals(LocalDate.of(2027, 6, 15), result.deadline());
+        verifyNoInteractions(eventPublisher);
     }
 
     @Test
@@ -194,6 +244,7 @@ class WeddingTaskServiceTest {
         service.deleteWeddingTask(10);
 
         verify(repository).delete(task);
+        verifyNoInteractions(eventPublisher);
     }
 
     @Test
