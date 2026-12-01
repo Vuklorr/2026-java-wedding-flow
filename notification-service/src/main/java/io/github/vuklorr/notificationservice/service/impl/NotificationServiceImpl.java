@@ -62,7 +62,7 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     @Transactional
     public void createFromTaskCreated(TaskCreatedEvent event) {
-        if (!validateTaskCreatedEvent(event)) {
+        if (taskCreatedEventIsNotValid(event)) {
             throw new IllegalArgumentException("Invalid TASK_CREATED event");
         }
 
@@ -101,7 +101,7 @@ public class NotificationServiceImpl implements NotificationService {
                 .orElseThrow(() -> new NotificationNotFoundException(id));
     }
 
-    private boolean validateTaskCreatedEvent(TaskCreatedEvent event) {
+    private boolean taskCreatedEventIsNotValid(TaskCreatedEvent event) {
         return event == null
                 || event.eventId() == null
                 || !"TASK_CREATED".equals(event.eventType())
