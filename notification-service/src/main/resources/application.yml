@@ -18,6 +18,13 @@ spring:
       properties:
         "[spring.json.use.type.headers]": false
         "[spring.json.value.default.type]": io.github.vuklorr.notificationservice.event.TaskCreatedEvent
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      properties:
+        "[enable.idempotence]": true
+        "[spring.json.add.type.headers]": false
     listener:
       ack-mode: record
 
