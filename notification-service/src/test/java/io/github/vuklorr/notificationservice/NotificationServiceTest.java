@@ -4,6 +4,7 @@ import io.github.vuklorr.notificationservice.dto.NotificationResponse;
 import io.github.vuklorr.notificationservice.entity.NotificationType;
 import io.github.vuklorr.notificationservice.event.TaskCreatedEvent;
 import io.github.vuklorr.notificationservice.event.TaskCreatedPayload;
+import io.github.vuklorr.notificationservice.exception.InvalidEventException;
 import io.github.vuklorr.notificationservice.exception.NotificationNotFoundException;
 import io.github.vuklorr.notificationservice.model.Notification;
 import io.github.vuklorr.notificationservice.repository.NotificationRepository;
@@ -64,7 +65,7 @@ class NotificationServiceTest {
     @ParameterizedTest
     @MethodSource("invalidEvents")
     void invalidEventShouldThrowException(TaskCreatedEvent invalid) {
-        assertThrows(IllegalArgumentException.class, () -> service.createFromTaskCreated(invalid));
+        assertThrows(InvalidEventException.class, () -> service.createFromTaskCreated(invalid));
         verifyNoInteractions(repository);
     }
 
@@ -89,7 +90,7 @@ class NotificationServiceTest {
 
     @Test
     void nullEventShouldThrowException() {
-        assertThrows(IllegalArgumentException.class, () -> service.createFromTaskCreated(null));
+        assertThrows(InvalidEventException.class, () -> service.createFromTaskCreated(null));
         verifyNoInteractions(repository);
     }
 
