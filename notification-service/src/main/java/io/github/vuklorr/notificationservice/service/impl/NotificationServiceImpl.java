@@ -3,6 +3,7 @@ package io.github.vuklorr.notificationservice.service.impl;
 import io.github.vuklorr.notificationservice.dto.NotificationResponse;
 import io.github.vuklorr.notificationservice.entity.NotificationType;
 import io.github.vuklorr.notificationservice.event.TaskCreatedEvent;
+import io.github.vuklorr.notificationservice.exception.InvalidEventException;
 import io.github.vuklorr.notificationservice.exception.NotificationNotFoundException;
 import io.github.vuklorr.notificationservice.model.Notification;
 import io.github.vuklorr.notificationservice.repository.NotificationRepository;
@@ -63,7 +64,7 @@ public class NotificationServiceImpl implements NotificationService {
     @Transactional
     public void createFromTaskCreated(TaskCreatedEvent event) {
         if (taskCreatedEventIsNotValid(event)) {
-            throw new IllegalArgumentException("Invalid TASK_CREATED event");
+            throw new InvalidEventException("Invalid TASK_CREATED event");
         }
 
 
