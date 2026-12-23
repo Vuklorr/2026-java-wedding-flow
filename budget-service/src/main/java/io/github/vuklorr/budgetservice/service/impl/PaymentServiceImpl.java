@@ -12,6 +12,7 @@ import io.github.vuklorr.budgetservice.repository.BudgetItemRepository;
 import io.github.vuklorr.budgetservice.repository.PaymentRepository;
 import io.github.vuklorr.budgetservice.service.PaymentService;
 import io.github.vuklorr.budgetservice.validation.CurrencyValidator;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,17 +20,12 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class PaymentServiceImpl implements PaymentService {
 
     private final PaymentRepository paymentRepository;
     private final BudgetItemRepository budgetItemRepository;
     private final CurrencyValidator currencyValidator;
-
-    public PaymentServiceImpl(PaymentRepository paymentRepository, BudgetItemRepository budgetItemRepository, CurrencyValidator currencyValidator) {
-        this.paymentRepository = paymentRepository;
-        this.budgetItemRepository = budgetItemRepository;
-        this.currencyValidator = currencyValidator;
-    }
 
     @Override
     public PaymentResponse createPayment(CreatePaymentRequest createPaymentRequest, int budgetItemId) {

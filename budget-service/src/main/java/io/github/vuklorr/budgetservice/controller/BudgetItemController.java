@@ -5,6 +5,7 @@ import io.github.vuklorr.budgetservice.dto.budgetitem.CreateBudgetItemRequest;
 import io.github.vuklorr.budgetservice.dto.budgetitem.UpdateBudgetItemRequest;
 import io.github.vuklorr.budgetservice.service.BudgetItemService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,12 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class BudgetItemController {
     private final BudgetItemService budgetItemService;
-
-    public BudgetItemController(BudgetItemService budgetItemService) {
-        this.budgetItemService = budgetItemService;
-    }
 
     @PostMapping(value = "/weddings/{weddingId}/budget/items")
     public ResponseEntity<BudgetItemResponse> createBudgetItem(

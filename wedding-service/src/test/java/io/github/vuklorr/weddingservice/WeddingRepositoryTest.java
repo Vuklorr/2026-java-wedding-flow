@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @DataJpaTest
 @Testcontainers
 @Import(WeddingServiceImpl.class)
-public class WeddingRepositoryTest {
+class WeddingRepositoryTest {
 
     @Container
     private static final PostgreSQLContainer
@@ -56,7 +56,7 @@ public class WeddingRepositoryTest {
     private EntityManager entityManager;
 
     @Test
-    public void createAndReadWedding_shouldGenerateIdAndCreatedAt() {
+    void createAndReadWedding_shouldGenerateIdAndCreatedAt() {
         final String title = "First wedding";
         final LocalDate date = LocalDate.of(2028, 9, 1);
 
@@ -80,7 +80,7 @@ public class WeddingRepositoryTest {
 
 
     @Test
-    public void shouldNotFoundWeddingById() {
+    void shouldNotFoundWeddingById() {
         final int id = 999;
         assertThrows(
                 WeddingNotFoundException.class,
@@ -90,7 +90,7 @@ public class WeddingRepositoryTest {
 
     @Test
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
-    public void shouldUpdateWeddingDateSuccess() {
+    void shouldUpdateWeddingDateSuccess() {
         final String title = "First wedding";
         final LocalDate date = LocalDate.of(2028, 9, 1);
         final LocalDate newDate = LocalDate.of(2011, 3, 5);
@@ -112,7 +112,7 @@ public class WeddingRepositoryTest {
 
     @Test
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
-    public void shouldDeleteWeddingSuccess() {
+    void shouldDeleteWeddingSuccess() {
         final String title = "First wedding";
         final LocalDate date = LocalDate.of(2028, 9, 1);
 
@@ -132,7 +132,7 @@ public class WeddingRepositoryTest {
     }
 
     @Test
-    public void shouldDeleteWeddingNotFoundId() {
+    void shouldDeleteWeddingNotFoundId() {
         final int id = 0;
 
         assertThrows(
@@ -142,7 +142,7 @@ public class WeddingRepositoryTest {
     }
 
     @Test
-    public void shouldUpdateDateWeddingNotFoundId() {
+    void shouldUpdateDateWeddingNotFoundId() {
         final int id = 0;
         final LocalDate date = LocalDate.of(2028, 9, 1);
         assertThrows(

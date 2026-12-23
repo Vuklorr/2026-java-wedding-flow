@@ -12,6 +12,7 @@ import io.github.vuklorr.planningservice.exception.WeddingTaskNotFoundException;
 import io.github.vuklorr.planningservice.model.WeddingTask;
 import io.github.vuklorr.planningservice.repository.WeddingTaskRepository;
 import io.github.vuklorr.planningservice.service.WeddingTaskService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,17 +23,12 @@ import java.util.Objects;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class WeddingTaskServiceImpl implements WeddingTaskService {
 
     private final WeddingTaskRepository weddingTaskRepository;
     private final WeddingClient weddingClient;
     private final ApplicationEventPublisher eventPublisher;
-
-    public WeddingTaskServiceImpl(WeddingTaskRepository weddingTaskRepository, WeddingClient weddingClient, ApplicationEventPublisher eventPublisher) {
-        this.weddingTaskRepository = weddingTaskRepository;
-        this.weddingClient = weddingClient;
-        this.eventPublisher = eventPublisher;
-    }
 
     @Override
     @Transactional

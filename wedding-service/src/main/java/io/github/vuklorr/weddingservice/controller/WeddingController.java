@@ -5,6 +5,7 @@ import io.github.vuklorr.weddingservice.dto.UpdateWeddingDateRequest;
 import io.github.vuklorr.weddingservice.dto.WeddingResponse;
 import io.github.vuklorr.weddingservice.service.WeddingService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,12 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class WeddingController {
     private final WeddingService weddingService;
-
-    public WeddingController(WeddingService weddingService) {
-        this.weddingService = weddingService;
-    }
 
     @PostMapping(value = "/weddings")
     public ResponseEntity<?> create(@Valid @RequestBody CreateWeddingRequest createWeddingRequest) {

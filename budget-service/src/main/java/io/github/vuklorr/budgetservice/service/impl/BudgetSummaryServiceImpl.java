@@ -8,6 +8,7 @@ import io.github.vuklorr.budgetservice.model.Payment;
 import io.github.vuklorr.budgetservice.repository.BudgetItemRepository;
 import io.github.vuklorr.budgetservice.repository.PaymentRepository;
 import io.github.vuklorr.budgetservice.service.BudgetSummaryService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,17 +20,12 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class BudgetSummaryServiceImpl implements BudgetSummaryService {
 
     private final WeddingClient weddingClient;
     private final BudgetItemRepository budgetItemRepository;
     private final PaymentRepository paymentRepository;
-
-    public BudgetSummaryServiceImpl(WeddingClient weddingClient, BudgetItemRepository budgetItemRepository, PaymentRepository paymentRepository) {
-        this.weddingClient = weddingClient;
-        this.budgetItemRepository = budgetItemRepository;
-        this.paymentRepository = paymentRepository;
-    }
 
     @Override
     @Transactional(readOnly = true)
