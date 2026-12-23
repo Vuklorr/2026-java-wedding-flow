@@ -1,21 +1,19 @@
 package io.github.vuklorr.planningservice.producer;
 
 import io.github.vuklorr.planningservice.event.TaskCreatedEvent;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class PlanningEventProducer {
 
     private static final String PLANNING_TOPIC = "planning.events";
 
     private final KafkaTemplate<String, TaskCreatedEvent> kafkaTemplate;
-
-    public PlanningEventProducer(KafkaTemplate<String, TaskCreatedEvent> kafkaTemplate) {
-        this.kafkaTemplate = kafkaTemplate;
-    }
 
     public void publishTaskCreated(TaskCreatedEvent event) {
         kafkaTemplate.send(PLANNING_TOPIC, String.valueOf(event.weddingId()), event)

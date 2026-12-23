@@ -2,6 +2,7 @@ package io.github.vuklorr.notificationservice.controller;
 
 import io.github.vuklorr.notificationservice.dto.NotificationResponse;
 import io.github.vuklorr.notificationservice.service.NotificationService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -13,13 +14,10 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class NotificationController {
 
     private final NotificationService notificationService;
-
-    public NotificationController(NotificationService notificationService) {
-        this.notificationService = notificationService;
-    }
 
     @GetMapping(value = "/weddings/{weddingId}/notifications")
     public ResponseEntity<List<NotificationResponse>> readNotificationsByWeddingId(

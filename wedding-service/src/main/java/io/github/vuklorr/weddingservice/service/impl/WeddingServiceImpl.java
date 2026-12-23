@@ -7,6 +7,7 @@ import io.github.vuklorr.weddingservice.exception.WeddingNotFoundException;
 import io.github.vuklorr.weddingservice.model.Wedding;
 import io.github.vuklorr.weddingservice.repository.WeddingRepository;
 import io.github.vuklorr.weddingservice.service.WeddingService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,12 +16,9 @@ import java.util.List;
 
 
 @Service
+@RequiredArgsConstructor
 public class WeddingServiceImpl implements WeddingService {
     private final WeddingRepository weddingRepository;
-
-    public WeddingServiceImpl(WeddingRepository weddingRepository) {
-        this.weddingRepository = weddingRepository;
-    }
 
     @Override
     public WeddingResponse createWedding(CreateWeddingRequest createWeddingRequest) {
