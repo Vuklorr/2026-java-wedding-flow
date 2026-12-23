@@ -11,6 +11,7 @@ import io.github.vuklorr.budgetservice.repository.BudgetItemRepository;
 import io.github.vuklorr.budgetservice.repository.PaymentRepository;
 import io.github.vuklorr.budgetservice.service.BudgetItemService;
 import io.github.vuklorr.budgetservice.validation.CurrencyValidator;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,19 +20,13 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
+@RequiredArgsConstructor
 public class BudgetItemServiceImpl implements BudgetItemService {
 
     private final BudgetItemRepository budgetItemRepository;
     private final WeddingClient weddingClient;
     private final PaymentRepository paymentRepository;
     private final CurrencyValidator currencyValidator;
-
-    public BudgetItemServiceImpl(BudgetItemRepository budgetItemRepository, WeddingClient weddingClient, PaymentRepository paymentRepository, CurrencyValidator currencyValidator) {
-        this.budgetItemRepository = budgetItemRepository;
-        this.weddingClient = weddingClient;
-        this.paymentRepository = paymentRepository;
-        this.currencyValidator = currencyValidator;
-    }
 
     @Override
     public BudgetItemResponse createBudgetItem(CreateBudgetItemRequest createBudgetItemRequest, int weddingId) {

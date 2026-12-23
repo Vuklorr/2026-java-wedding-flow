@@ -5,6 +5,7 @@ import io.github.vuklorr.budgetservice.dto.payment.PaymentResponse;
 import io.github.vuklorr.budgetservice.dto.payment.UpdatePaymentRequest;
 import io.github.vuklorr.budgetservice.service.PaymentService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,12 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 public class PaymentController {
     private final PaymentService paymentService;
-
-    public PaymentController(PaymentService paymentService) {
-        this.paymentService = paymentService;
-    }
 
     @PostMapping(value = "/budget/items/{itemId}/payments")
     public ResponseEntity<PaymentResponse> createPayment(

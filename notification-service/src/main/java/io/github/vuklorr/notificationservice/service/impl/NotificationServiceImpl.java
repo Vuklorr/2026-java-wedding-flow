@@ -8,6 +8,7 @@ import io.github.vuklorr.notificationservice.exception.NotificationNotFoundExcep
 import io.github.vuklorr.notificationservice.model.Notification;
 import io.github.vuklorr.notificationservice.repository.NotificationRepository;
 import io.github.vuklorr.notificationservice.service.NotificationService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,13 +18,10 @@ import java.util.List;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class NotificationServiceImpl implements NotificationService {
 
     private final NotificationRepository notificationRepository;
-
-    public NotificationServiceImpl(NotificationRepository notificationRepository) {
-        this.notificationRepository = notificationRepository;
-    }
 
     @Override
     @Transactional(readOnly = true)

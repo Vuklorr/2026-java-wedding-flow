@@ -21,10 +21,10 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Optional;
 
-public class WeddingServiceTest {
+class WeddingServiceTest {
 
     @Test
-    public void createWedding_shouldGenerateIdAndCreatedAt() {
+    void createWedding_shouldGenerateIdAndCreatedAt() {
         final String title = "First wedding";
         final LocalDate date = LocalDate.of(2028, 9, 1);
 
@@ -56,7 +56,7 @@ public class WeddingServiceTest {
     }
 
     @Test
-    public void shouldGetSuccessWeddingById() {
+    void shouldGetSuccessWeddingById() {
         final String title = "Second wedding";
         final LocalDate date = LocalDate.of(2030, 10, 11);
         final int id = 1;
@@ -74,7 +74,7 @@ public class WeddingServiceTest {
     }
 
     @Test
-    public void shouldNotFoundWeddingById() {
+    void shouldNotFoundWeddingById() {
         final int id = 999;
         WeddingRepository weddingRepository = mock(WeddingRepository.class);
         WeddingService weddingService = new WeddingServiceImpl(weddingRepository);
@@ -88,7 +88,7 @@ public class WeddingServiceTest {
     }
 
     @Test
-    public void shouldUpdateWeddingDateSuccess() {
+    void shouldUpdateWeddingDateSuccess() {
         final String title = "wedding";
         final LocalDate date = LocalDate.of(2030, 10, 11);
         final LocalDate newDate = LocalDate.of(2035, 2, 15);
@@ -107,7 +107,7 @@ public class WeddingServiceTest {
     }
 
     @Test
-    public void shouldUpdateWeddingDateIsNotFound() {
+    void shouldUpdateWeddingDateIsNotFound() {
         final LocalDate newDate = LocalDate.of(2034, 1, 5);
         final int id = 1;
         WeddingRepository weddingRepository = mock(WeddingRepository.class);
@@ -127,7 +127,7 @@ public class WeddingServiceTest {
     }
 
     @Test
-    public void shouldDeleteWeddingSuccess() {
+    void shouldDeleteWeddingSuccess() {
         final String title = "wedding";
         final LocalDate date = LocalDate.of(2030, 10, 11);
         final int id = 1;
@@ -144,7 +144,7 @@ public class WeddingServiceTest {
     }
 
     @Test
-    public void shouldDeleteWeddingNotFoundId() {
+    void shouldDeleteWeddingNotFoundId() {
         final int id = 1;
         WeddingRepository weddingRepository = mock(WeddingRepository.class);
         WeddingService weddingService = new WeddingServiceImpl(weddingRepository);

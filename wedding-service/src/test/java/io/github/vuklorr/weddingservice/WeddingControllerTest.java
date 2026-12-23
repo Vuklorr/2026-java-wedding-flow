@@ -27,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 
 @WebMvcTest(WeddingController.class)
-public class WeddingControllerTest {
+class WeddingControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
